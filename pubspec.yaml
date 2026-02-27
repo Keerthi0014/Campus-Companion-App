@@ -1,0 +1,43 @@
+name: campus_companion_app
+description: "A campus companion app for students and admins."
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  provider: ^6.1.1 
+  share_plus: ^10.1.0 
+  local_auth: ^2.3.0  # Required for Admin Biometric Login
+
+  # --- FIREBASE SERVICES (Unified Versions) ---
+  firebase_core: ^3.3.1
+  firebase_auth: ^5.3.1       # Removed duplicate line 23
+  cloud_firestore: ^5.4.4     # Removed duplicate entry
+  firebase_messaging: ^15.1.0
+  firebase_storage: ^12.4.10 
+
+  # --- PDF & PRINTING ---
+  pdf: ^3.10.7
+  printing: ^5.11.1
+
+  # --- UTILITIES & UI ---
+  intl: ^0.18.1
+  image_picker: ^1.2.1 
+  flutter_local_notifications: ^17.2.2
+  timezone: ^0.9.4
+  url_launcher: ^6.2.5 
+  google_generative_ai: ^0.4.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0 
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- Helper Functions ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // High-security check for Admin role
+    function isAdmin() {
+      let userPath = /databases/$(database)/documents/users/$(request.auth.uid);
+      return isSignedIn() && exists(userPath) && get(userPath).data.userType == 'admin';
+    }
+
+    // --- User Profiles ---
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      // Only the user or Admin can write profile data
+      allow write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+    }
+
+    // --- Institutional Data (Admin Only Modification) ---
+    // Includes Schedules, Attendance, Results, and Faculty Contacts
+    match /academic_data/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin(); // Students cannot modify
+    }
+
+    match /faculty_directory/{memberId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin(); // Admin updates contacts
+    }
+
+    match /results/{studentId} {
+      allow read: if isSignedIn() && (request.auth.uid == studentId || isAdmin());
+      allow write: if isAdmin(); // Only Admin can upload/update results
+    }
+
+    // --- Career & Opportunities ---
+    match /opportunities/{oppId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin(); // Only Admin posts internships
+    }
+
+    // --- Marketplace, Lost & Found ---
+    match /lost_items/{itemId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      // Owner can update/delete their own post; Admin can approve/modify
+      allow update, delete: if isSignedIn() && (request.auth.uid == resource.data.userId || isAdmin());
+    }
+
+    match /found_items/{foundId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && (request.auth.uid == resource.data.userId || isAdmin());
+    }
+
+    // --- Verification & Matching System ---
+    match /matches/{matchId} {
+      allow read: if isSignedIn() && (
+        isAdmin() || 
+        request.auth.uid == resource.data.ownerId || 
+        request.auth.uid == resource.data.finderId
+      );
+      allow create: if isSignedIn();
+      // Only Admin can officially verify and approve the match status
+      allow update: if isAdmin();
+    }
+
+    // --- Secure Chat & Notifications ---
+    match /claims_chat/{chatId} {
+      allow read, write: if isSignedIn() && (isAdmin() || request.auth.uid in resource.data.participants);
+    }
+
+    match /notifications/{notifId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin(); // Only Admin sends global notifications
+    }
+  }
+}

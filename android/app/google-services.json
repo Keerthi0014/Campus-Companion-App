@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "406221803588",
+    "project_id": "campus360-d9d63",
+    "storage_bucket": "campus360-d9d63.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:406221803588:android:4650d71cfd9c9fd281ac11",
+        "android_client_info": {
+          "package_name": "com.example.campus_companion_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVYmnzREhUxgLKblUKlHR0B7qFuyiOPVc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
